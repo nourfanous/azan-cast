@@ -1,0 +1,5 @@
+venv/
+logs/
+state.json
+state.tmp
+__pycache__/

@@ -1,0 +1,3 @@
+PyChromecast==14.0.10
+protobuf<8
+zeroconf<1
