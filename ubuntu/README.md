@@ -10,7 +10,7 @@
 
 ## Install
 
-1. Download `azan-ubuntu.zip` from the [latest release](https://github.com/nourfanous/azan-cast/releases/latest). While the repo is private, sign in to GitHub with an account that has access.
+1. Download `azan-ubuntu.zip` from the [latest release](https://github.com/nourfanous/azan-cast/releases/latest).
 2. In a terminal, go to the folder that has the zip and unpack it:
 
    ```bash
@@ -44,6 +44,8 @@ Run these from the `~/azan` folder (`cd ~/azan`):
 | `./azan forget` | Forget the chosen speaker and search again |
 | `./azan today` | Show today's times |
 | `./azan version` | Show the installed version |
+| `./azan update` | Install the latest version |
+| `./azan update --check` | Only see if there is a newer version |
 
 ## Settings
 
@@ -63,9 +65,17 @@ If you don't name a speaker, the first one found is used and remembered.
 
 ## Update to a newer version
 
-Download the new zip and follow the install steps again. Your settings, chosen speaker and logs are kept.
+```bash
+cd ~/azan && ./azan update
+```
 
-The prayer times and the two MP3s are replaced by the ones in the new version. If you changed them, save a copy first.
+This installs the latest version if you don't have it yet. It restarts the program, so don't run it while the azan is playing.
+
+Version 1.0.0 doesn't have this command. To update from it, download the new zip and follow the install steps again, once.
+
+Your settings, chosen speaker and logs are kept. If a new version adds settings, the update lists them, and their defaults are used until you add them to `settings.ini`. All settings are explained in `settings.default.ini`.
+
+The prayer times and the two MP3s are updated too, unless you replaced them with your own. In that case yours stay, and the new one is saved next to it with `.new` at the end of its name.
 
 ## Change the prayer times
 
