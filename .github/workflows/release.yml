@@ -1,0 +1,24 @@
+# Pushing a tag such as v1.1.0 builds the downloads and publishes them as a release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches src/VERSION
+        run: test "$GITHUB_REF_NAME" = "v$(cat src/VERSION)"
+      - name: Build the downloads
+        run: scripts/build-release.sh
+      - name: Take this version's notes from CHANGELOG.md
+        run: |
+          awk -v v="$(cat src/VERSION)" '/^## /{on=($2==v); next} on' CHANGELOG.md > notes.md
+          grep -q . notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "Azan $GITHUB_REF_NAME" --notes-file notes.md

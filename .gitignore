@@ -1,5 +1,9 @@
+# Made by running the program
 venv/
 logs/
 state.json
 state.tmp
 __pycache__/
+
+# Made by scripts/build-release.sh
+dist/
