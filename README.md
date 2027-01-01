@@ -35,8 +35,17 @@ Then run `bash azan-cast/pi/install.sh` or `bash azan-cast/ubuntu/install.sh`. D
 | --- | --- |
 | `src/` | The program, settings, prayer times and recordings, shared by every system |
 | `pi/`, `ubuntu/` | The installer and README for each system |
+| `tests/` | The tests. They are not part of the downloads |
 | `scripts/build-release.sh` | Builds the zip files into `dist/` |
 | `.github/workflows/release.yml` | Publishes a release when a version tag is pushed |
+
+## Run the tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+They need nothing installed and don't touch a real speaker or an installed copy. Run them before every pull request.
 
 ## Change the settings file
 

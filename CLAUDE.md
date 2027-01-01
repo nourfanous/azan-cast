@@ -20,7 +20,10 @@ Plays the azan on a Google speaker at each prayer time. It runs as the systemd s
 
 ## Testing
 
-- There is no test suite. Test in a temporary folder with a temporary `HOME`, and put stand-ins for `sudo` and `systemctl` first in `PATH`.
+- Run all tests with `python3 -m unittest discover -s tests`. They use only the standard library, and stand-ins for the speaker, `sudo` and `systemctl`.
+- Before opening a pull request, and before pushing more commits to one, commit everything, run all tests and fix any failure. Don't skip, delete or weaken a test to make it pass. A hook (`.claude/hooks/test-before-pr.sh`) enforces this when a pull request is opened with `gh`; don't work around it.
+- Add or update tests with every change in behaviour.
+- For other checks, use a temporary folder with a temporary `HOME`, and put stand-ins for `sudo` and `systemctl` first in `PATH`.
 - Don't touch the real `~/azan` or the real `azan` service, and don't play on a real speaker without asking.
 - Say what was not tested.
 
