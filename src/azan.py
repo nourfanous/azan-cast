@@ -7,6 +7,7 @@
   azan speakers        list the speakers on the network
   azan forget          forget the remembered speaker and search again
   azan today           show today's times
+  azan version         show the installed version
 """
 import configparser
 import csv
@@ -35,6 +36,7 @@ from zeroconf import Zeroconf
 HERE = Path(__file__).resolve().parent
 LOG_DIR = HERE / "logs"
 STATE_FILE = HERE / "state.json"
+VERSION_FILE = HERE / "VERSION"
 PRAYERS = ["fajr", "dhuhr", "asr", "maghrib", "isha"]
 SEARCH_SECONDS = 10     # how long to look for speakers
 PREPARE_SECONDS = 30    # connect this long before the azan, so it starts on time
@@ -62,6 +64,13 @@ class Settings:
         for name in set(self.audio.values()):
             if not (HERE / name).is_file():
                 raise SystemExit(f"Audio file missing: {HERE / name}")
+
+
+def version():
+    try:
+        return VERSION_FILE.read_text().strip()
+    except OSError:
+        return "unknown"
 
 
 def load_state():
@@ -417,7 +426,7 @@ def upcoming(after, cfg):
 
 
 def run(cfg):
-    log.info("---- Azan program started (%s) ----", socket.gethostname())
+    log.info("---- Azan %s started (%s) ----", version(), socket.gethostname())
     wait_for_clock()
     make_server(cfg)
     if not cfg.speaker and not load_state().get("speaker"):
@@ -467,6 +476,9 @@ def run(cfg):
 
 def main():
     command = sys.argv[1] if len(sys.argv) > 1 else "help"
+    if command in ("version", "--version"):
+        print(version())
+        return 0
     if command not in ("run", "test", "stop", "speakers", "forget", "today"):
         print(__doc__)
         return 0 if command in ("help", "-h", "--help") else 2
