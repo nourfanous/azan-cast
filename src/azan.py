@@ -8,6 +8,7 @@
   azan forget          forget the remembered speaker and search again
   azan today           show today's times
   azan version         show the installed version
+  azan update          install the latest version (--check only looks for one)
 """
 import configparser
 import csv

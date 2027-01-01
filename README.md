@@ -38,6 +38,13 @@ Then run `bash azan-cast/pi/install.sh` or `bash azan-cast/ubuntu/install.sh`. D
 | `scripts/build-release.sh` | Builds the zip files into `dist/` |
 | `.github/workflows/release.yml` | Publishes a release when a version tag is pushed |
 
+## Change the settings file
+
+An update never changes a user's `settings.ini`, so new versions have to work with old files:
+
+- Give every new setting a `fallback` in `azan.py`, with the same value as in `src/settings.ini`.
+- Don't rename a setting or change what its values mean. Add a new one, and keep reading the old one.
+
 ## Release a new version
 
 Versions are numbered like `1.2.3`: raise the last number for fixes, the middle one for new features, and the first one when people have to change something themselves.

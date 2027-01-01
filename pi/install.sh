@@ -6,6 +6,7 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ -d "$here/src" ] || here="$(dirname "$here")"    # in the git repo, src is one folder up
 
 PLATFORM="Raspberry Pi"
+SYSTEM=pi
 PIP_NOTE=" (can take 10 minutes or more on a Pi Zero)"
 SERVICES=(azan.service)
 # Avoids a very long compile if no ready-made package exists for this Pi.

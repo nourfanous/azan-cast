@@ -6,9 +6,15 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ -d "$here/src" ] || here="$(dirname "$here")"    # in the git repo, src is one folder up
 
 PLATFORM="Ubuntu"
+SYSTEM=ubuntu
 SERVICES=(azan.service azan-keep-awake.service)
 
 platform_setup() {
+  # If the user turned this off to let the PC sleep, an update leaves it off.
+  if [ -e /etc/systemd/system/azan-keep-awake.service ] && systemctl is-enabled --quiet azan.service &&
+     ! systemctl is-enabled --quiet azan-keep-awake.service; then
+    SERVICES=(azan.service)
+  fi
   # A sleeping PC can't play the azan, so this blocks sleep while the service runs.
   sudo tee /etc/systemd/system/azan-keep-awake.service >/dev/null <<'UNIT'
 [Unit]
@@ -22,8 +28,12 @@ RestartSec=15
 [Install]
 WantedBy=multi-user.target
 UNIT
-  if sudo ufw status 2>/dev/null | grep -q "Status: active"; then
-    port="$(sed -n 's/^port *= *\([0-9]*\).*/\1/p' "$dir/settings.ini")"
+  local firewall port answer net
+  firewall="$(sudo ufw status 2>/dev/null || true)"
+  port="$(sed -n 's/^port *= *\([0-9]*\).*/\1/p' "$dir/settings.ini")"
+  port="${port:-8765}"
+  # Ask only if the rule isn't there yet, so updates don't ask again.
+  if grep -q "Status: active" <<<"$firewall" && ! grep -q "^$port/tcp .*# azan" <<<"$firewall"; then
     echo "The Ubuntu firewall is on. The speaker needs to reach this PC on port $port."
     read -r -p "Allow that from your home network only? [Y/n] " answer
     if [[ ! "$answer" =~ ^[Nn] ]]; then
