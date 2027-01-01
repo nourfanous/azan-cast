@@ -45,7 +45,7 @@ Then run `bash azan-cast/pi/install.sh` or `bash azan-cast/ubuntu/install.sh`. D
 python3 -m unittest discover -s tests
 ```
 
-They need nothing installed and don't touch a real speaker or an installed copy. Run them before every pull request.
+They need nothing installed and don't touch a real speaker or an installed copy. Every pull request must pass all of them, and must add unit tests for any functionality it adds.
 
 ## Change the settings file
 
